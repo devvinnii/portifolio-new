@@ -246,3 +246,46 @@ document.getElementById("year") &&
     });
   });
 })();
+
+/* ---------------- ABOUT ANIMATION ---------------- */
+(function aboutAnim() {
+  if (prefersReduced) return;
+
+  gsap.fromTo(
+    ".about-wrapper",
+    { opacity: 0, y: 40 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 1.1,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: ".about-wrapper",
+        start: "top 85%",
+      },
+    }
+  );
+
+  gsap.from(".about-photo", {
+    opacity: 0,
+    scale: 0.85,
+    duration: 1.2,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: ".about-wrapper",
+      start: "top 85%",
+    },
+  });
+
+  gsap.from(".about-text", {
+    opacity: 0,
+    x: 40,
+    duration: 1,
+    ease: "power3.out",
+    delay: 0.15,
+    scrollTrigger: {
+      trigger: ".about-wrapper",
+      start: "top 85%",
+    },
+  });
+})();
